@@ -1,0 +1,275 @@
+body{
+    font-family: Arial, sans-serif;
+    padding: 0 20px;
+}
+
+
+:root{
+    --btn: #582454;
+    --btn-hover: #ce8dc0;
+    --item-bg:#f3e6f5;
+    --item-bg-hover:#e0c7e6;
+    --model-bg:rgba(88, 36, 84, 0.1);
+}
+
+.header{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header > button {
+    padding: 10px 15px;
+    border-radius:20px;
+    border:none;
+    background-color: var(--btn);
+    color: white;
+    cursor: pointer;
+}
+
+#app{
+    margin-top: 20px;
+    flex-direction: column;
+}
+.employees{
+   display: flex;
+    justify-content: center;
+}
+
+.employees >div {
+    border:1px solid black;
+    overflow-y:auto;
+}
+
+.employees__names{
+    width: 30%;
+}
+
+.employees_names--title , .employees_details--title{
+    padding:20px;
+    border-bottom:1px solid gray;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.employees_names--list{
+    display: flex;
+    flex-direction: column;
+    gap:10px;
+    margin-left: 10px;
+    margin-right: 10px;
+    margin-top: 10px;
+}
+
+.employee_name--item{
+    padding:10px;
+    border-bottom:1px solid gray;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    gap:10px;
+    background-color: var(--item-bg);
+}
+
+.employee_name--item:hover{
+    background-color: var(--item-bg-hover);
+}
+
+.profile-picture{
+    width:150px;
+    height:150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.employees_details--info{
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    padding: 0 20px;
+}
+
+/* Overlay container */
+.add_employee--form--container {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;        /* CENTER vertically */
+  justify-content: center;    /* CENTER horizontally */
+  z-index: 1000;
+  padding: 20px;              /* safe space on small screens */
+}
+
+/* Form card */
+.add_employee--form {
+  width: 100%;
+  max-width: 420px;
+  max-height: 90vh;           /* IMPORTANT */
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 28px 30px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+
+  overflow-y: auto;           /* SCROLL INSIDE FORM */
+  scrollbar-width: thin;      /* Firefox */
+  animation: fadeInScale 0.35s ease;
+}
+
+/* Custom scrollbar (Chrome / Edge / Safari) */
+.add_employee--form::-webkit-scrollbar {
+  width: 6px;
+}
+
+.add_employee--form::-webkit-scrollbar-thumb {
+  background: #c7d2fe;
+  border-radius: 10px;
+}
+
+.add_employee--form::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Title */
+.add_employee--form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* Labels */
+.add_employee--form label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+}
+
+/* Inputs */
+.add_employee--form input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+}
+
+.add_employee--form input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+/* Upload image */
+.add_employee--form input[type="image"] {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px dashed #c7d2fe;
+  background: #eef2ff;
+  margin: 0 auto 6px;
+  display: block;
+  cursor: pointer;
+}
+
+/* Upload text */
+.add_employee--form span {
+  display: block;
+  text-align: center;
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 16px;
+}
+
+/* Buttons */
+.add_employee--form button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Primary */
+.add_employee--form button[type="submit"] {
+  background: #6366f1;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.add_employee--form button[type="submit"]:hover {
+  box-shadow: 0 8px 18px rgba(99, 102, 241, 0.35);
+}
+
+/* Cancel */
+#cancelBtn {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+#cancelBtn:hover {
+  background: #e5e7eb;
+}
+
+/* Animation */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.hobbies-input {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.hobbies-input input {
+  flex: 1;
+}
+
+.hobbies-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.hobby-chip {
+  background: #eef2ff;
+  color: #3730a3;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hobby-chip span {
+  cursor: pointer;
+  font-weight: bold;
+}
+#addHobbyBtn{
+    background-color: var(--btn);
+    color: white;
+    border:none;
+    border-radius: 8px;
+    cursor: pointer;
+    width:10%;
+    padding: 0px;
+}

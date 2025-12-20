@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="src/styles.css">
+   
+    <title>Document</title>
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <h1>Employee Database Management</h1>
+            <button class="createEmployee" id="createEmployee">Add Employee</button>
+        </header>
+
+        <div class="employees">
+        <!-- Employee cards will be dynamically inserted here -->
+         <div class="employees_names">
+             <span class="employees_names--title">Employee List</span>
+             <div class="employees_names--list"></div>
+         </div>
+        
+         <!--Employee personal information-->
+        <div class="employees_details">
+             <span class="employees_details--title">Employee Information</span>
+             <div class="employees_details--info"></div>
+         </div>
+        
+    </div>
+    </div>
+
+    
+        <!-- Add Employee Form -->
+     <div class="add_employee--form--container">
+            <form class="add_employee--form">
+                <h2>Add New Employee</h2>
+                <label for="image"></label>
+                    <input type="file" id="image" accept="image/*" />
+                    <img id="previewImage" style="display:none; width:80px; height:80px; border-radius:50%;" />
+
+
+
+                <label for="firstName">First Name:</label>
+                <input type="text" id="firstName" name="firstName" required>
+                
+                <label for="lastName">Last Name:</label>
+                <input type="text" id="lastName" name="lastName" required>
+                
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="phone">Phone:</label>
+                <input type="tel" id="phone" name="phone" required>
+                
+                <label for="position">Position:</label>
+                <input type="text" id="position" name="position" required>
+                
+                <label for="address">Address:</label>
+                <input type="text" id="address" name="address" required>
+
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age"/>
+
+                <label>Hobbies</label>
+                <div class="hobbies-input">
+                <input type="text" id="hobbyInput" placeholder="Enter a hobby" />
+                <button type="button" id="addHobbyBtn">Add</button>
+                </div>
+
+                <div class="hobbies-list" id="hobbiesList"></div>
+
+                
+                <button type="submit">Add Employee</button>
+                <button type="button" id="cancelBtn">Cancel</button>
+     </div>
+  <script src="src/script.js"></script>   
+</body>
+</html>
